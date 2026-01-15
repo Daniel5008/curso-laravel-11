@@ -14,4 +14,6 @@
       @endforeach
    </ul>
 
+   {{ $users->links() }} <!-- links de paginacao -->
+
 @endsection
