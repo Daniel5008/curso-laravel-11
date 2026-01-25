@@ -1,9 +1,10 @@
 @extends('layouts.auth')
+@section('title', 'Reset Password')
 @section('body-class', 'register-page')
 @section('content')
    <div class="register-box">
       <div class="register-logo">
-         <a href="#"><b>Admin</b>LTE</a>
+         <a href="{{ route('login') }}"><b>Admin</b>LTE</a>
       </div>
       <div class="card">
          <div class="card-body register-card-body">
@@ -42,7 +43,7 @@
                <div class="row">
                   <div class="col-12">
                      <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary">Register</button>
+                        <button type="submit" class="btn btn-primary">Reset</button>
                      </div>
                   </div>
                </div>

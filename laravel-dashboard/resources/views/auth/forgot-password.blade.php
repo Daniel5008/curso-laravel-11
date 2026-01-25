@@ -1,4 +1,5 @@
 @extends('layouts.auth')
+@section('title', 'Forgot Password')
 @section('body-class', 'login-page')
 @section('content')
    <!doctype html>
@@ -13,7 +14,7 @@
       <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
       <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
 
-      <meta name="title" content="AdminLTE 4 | Login Page" />
+      <meta name="title" content="AdminLTE 4 | Forgot Password" />
       <meta name="author" content="ColorlibHQ" />
       <meta name="description"
          content="AdminLTE is a Free Bootstrap 5 Admin Dashboard, 30 example pages using Vanilla JS. Fully accessible with WCAG 2.1 AA compliance." />
@@ -26,11 +27,17 @@
    <body class="login-page bg-body-secondary">
       <div class="login-box">
          <div class="login-logo">
-            <a href="../index2.html"><b>Admin</b>LTE</a>
+            <a href="{{ route('login') }}"><b>Admin</b>LTE</a>
          </div>
          <div class="card">
             <div class="card-body login-card-body">
                <p class="login-box-msg">Fill in your email to reset your password</p>
+
+               @session('status')
+                  <div class="alert alert-success">
+                     {{ session('status') }} {{-- ou é possivel utilizar a variavel $value --}}
+                  </div>
+               @endsession
 
                <form action="{{ route('password.email') }}" method="post">
                   @csrf
@@ -39,7 +46,7 @@
                         <span class="bi bi-envelope"></span>
                      </div>
                      <input type="email" name="email" class="form-control @error('email') is-invalid
-                     @enderror" placeholder="Email" value="{{ old('email') }}"/>
+                     @enderror" placeholder="Email" value="{{ old('email') }}" />
                      @error('email')
                         <div class="invalid-feedback">
                            {{ $message }}
@@ -56,7 +63,7 @@
                </form>
                <div class="mt-2 text-center">
                   <p class="mb-1">
-                     <a href="forgot-password.html">Back to login</a>
+                     <a href="{{ route('login') }}">Back to login</a>
                   </p>
                </div>
             </div>

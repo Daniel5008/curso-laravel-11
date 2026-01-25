@@ -1,9 +1,10 @@
 @extends('layouts.auth')
 @section('body-class', 'register-page')
+@section('title', 'Register Page')
 @section('content')
     <div class="register-box">
         <div class="register-logo">
-            <a href="#"><b>Admin</b>LTE</a>
+            <a href="{{ route('login') }}"><b>Admin</b>LTE</a>
         </div>
         <!-- /.register-logo -->
         <div class="card">
@@ -73,7 +74,7 @@
                 </form>
 
                 <p class="mb-0 text-center mt-3">
-                    <a href="login.html" class="text-center"> I already have a membership </a>
+                    <a href="{{ route('login') }}" class="text-center"> Back to login </a>
                 </p>
             </div>
             <!-- /.register-card-body -->

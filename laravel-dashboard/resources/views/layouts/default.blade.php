@@ -70,7 +70,8 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" crossorigin="anonymous">
     </script>
     <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+        crossorigin="anonymous"></script>
     <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
     <script src="./js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)--><!--begin::OverlayScrollbars Configure-->
@@ -81,7 +82,7 @@
             scrollbarAutoHide: 'leave',
             scrollbarClickScroll: true,
         };
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
 
             // Disable OverlayScrollbars on mobile devices to prevent touch interference
@@ -134,13 +135,13 @@
 
         const sales_chart_options = {
             series: [{
-                    name: 'Digital Goods',
-                    data: [28, 48, 40, 19, 86, 27, 90],
-                },
-                {
-                    name: 'Electronics',
-                    data: [65, 59, 80, 81, 56, 55, 40],
-                },
+                name: 'Digital Goods',
+                data: [28, 48, 40, 19, 86, 27, 90],
+            },
+            {
+                name: 'Electronics',
+                data: [65, 59, 80, 81, 56, 55, 40],
+            },
             ],
             chart: {
                 height: 300,
@@ -203,7 +204,7 @@
         const option_sparkline1 = {
             series: [{
                 data: [1000, 1200, 920, 927, 931, 1027, 819, 930, 1021],
-            }, ],
+            },],
             chart: {
                 type: 'area',
                 height: 50,
@@ -229,7 +230,7 @@
         const option_sparkline2 = {
             series: [{
                 data: [515, 519, 520, 522, 652, 810, 370, 627, 319, 630, 921],
-            }, ],
+            },],
             chart: {
                 type: 'area',
                 height: 50,
@@ -255,7 +256,7 @@
         const option_sparkline3 = {
             series: [{
                 data: [15, 19, 20, 22, 33, 27, 31, 27, 19, 30, 21],
-            }, ],
+            },],
             chart: {
                 type: 'area',
                 height: 50,

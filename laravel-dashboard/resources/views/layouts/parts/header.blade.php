@@ -149,7 +149,7 @@
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     <img src="{{ Vite::asset('resources/images/user2-160x160.jpg') }}"
                         class="user-image rounded-circle shadow" alt="User Image" />
-                    <span class="d-none d-md-inline">{{ Auth::user()->name }}</span>
+                    <span class="d-none d-md-inline">{{ Auth::user()->name ?? '' }}</span>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                     <!--begin::User Image-->
@@ -157,7 +157,7 @@
                         <img src="{{ Vite::asset('resources/images/user2-160x160.jpg') }}" class="rounded-circle shadow"
                             alt="User Image" />
                         <p>
-                            {{ Auth::user()->name }}
+                            {{ Auth::user()->name ?? '' }}
                             <small>Member since Nov. 2023</small>
                         </p>
                     </li>
@@ -181,8 +181,11 @@
                     <!--end::Menu Body-->
                     <!--begin::Menu Footer-->
                     <li class="user-footer">
+                        <form action="{{ route('logout') }}" method="post">
+                            @csrf
+                            <button type="submit" class="btn btn-outline-danger float-end">Logout</button>
+                        </form>
                         <a href="#" class="btn btn-outline-secondary">Profile</a>
-                        <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
                     </li>
                     <!--end::Menu Footer-->
                 </ul>
