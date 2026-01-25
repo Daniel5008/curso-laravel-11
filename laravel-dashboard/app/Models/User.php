@@ -56,4 +56,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(UserInterests::class);
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Roles::class, 'role_user', 'user_id', 'role_id');
+    }
 }

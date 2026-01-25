@@ -2,16 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Roles;
 use App\Models\User;
 use App\Models\UserProfile;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $users = User::query();
+        $users->when($request->keyword, function ($query) use ($request) {
+            $keyword = $request->keyword;
+            $query->where(function ($q) use ($keyword) {
+                $q->where('name', 'like', "%{$keyword}%")
+                  ->orWhere('email', 'like', "%{$keyword}%");
+            });
+        });
 
-        $users = User::all();
+        $users = $users->paginate();
 
         return view('users.index', compact('users'));
     }
@@ -38,12 +48,17 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
+        Gate::authorize('edit', $user);
+
         $user->load('profile', 'interests');
-        return view('users.edit', compact('user'));
+        $roles = Roles::all();
+        return view('users.edit', compact('user', 'roles'));
     }
 
     public function update(Request $request, User $user)
     {
+        Gate::authorize('edit', $user);
+
         $input = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
@@ -60,6 +75,8 @@ class UserController extends Controller
 
     public function updateProfile(Request $request, User $user)
     {
+        Gate::authorize('edit', $user);
+
         $input = $request->validate([
             'type' => 'required|string|in:cpf,cnpj',
             'address' => 'nullable|string|max:255',
@@ -76,6 +93,8 @@ class UserController extends Controller
 
     public function updateInterests(Request $request, User $user)
     {
+        Gate::authorize('edit', $user);
+
         $input = $request->validate([
             'interests' => 'nullable|array',
         ]);
@@ -92,10 +111,26 @@ class UserController extends Controller
 
     public function destroy(User $user)
     {
+        Gate::authorize('destroy', $user);
+
         $user->delete();
 
         return back()
             ->with('status', 'User deleted successfully.');
+    }
+
+    public function updateRoles(Request $request, User $user)
+    {
+        $input = $request->validate([
+            'roles' => 'nullable|array',
+        ]);
+
+        $user->roles()->sync($input['roles']);
+
+        // $user->roles()->sync($input['roles'] ?? []); // Sync roles
+
+        return back()
+            ->with('status', 'Roles updated successfully.');
     }
 }
 

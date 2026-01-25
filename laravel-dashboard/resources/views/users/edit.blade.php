@@ -13,5 +13,7 @@
    @include('users.parts.profile')
    <br />
    @include('users.parts.interests')
+   <br />
+   @include('users.parts.roles')
 
 @endsection
